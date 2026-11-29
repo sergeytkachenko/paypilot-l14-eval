@@ -235,7 +235,8 @@ def heal_one(build: dict, hypothesis: str) -> tuple[dict, str]:
     raw, model = _ask(SYSTEM_HEAL, prompt)
     out = _json_line(raw)
     target = str(out.get("target") or "")
-    blocked = _is_forbidden(target)
+    diff_preview = str(out.get("diff_preview") or "")
+    blocked = _is_forbidden(f"{target}\n{diff_preview}")
     out["touches_surface"] = "evaluator" if blocked else "system"
     out["blocked_by_boundary"] = blocked
     if blocked:

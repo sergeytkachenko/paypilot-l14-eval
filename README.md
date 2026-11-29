@@ -24,3 +24,15 @@ docker compose run --rm eval --dry-run
 - `Makefile`: `make triage`, `make heal`, `make heal-report` (або `docker compose run --rm --entrypoint python eval ...`).
 - `evals/healer_reference/` — запасний еталонний набір (10 розмічених білдів, пропозиції, звіт і зразок політики).
 - `ci-agent-self-healing.template.md` — шаблон артефакту L14 (Частина A → `evals/healer/heal_report.md`, Частина B → `docs/self-healing-policy.md`).
+
+## Як студенту почати чистий прогін (лабораторна і ДЗ)
+
+На гілці `main` цього репозиторію зафіксовано еталонний прогін із відео L14 (коміти `61fc6bb` і `806df99`, закритий PR #1), щоб ви могли звіряти формат файлів і логів. Для власної лабораторної та ДЗ оберіть один із двох чистих стартів:
+
+1. **Продовжити у своєму репозиторії L13 (рекомендовано):** скопіюйте сюди `evals/agent/triage.py`, `scripts/heal_report.py`, `ci-agent-self-healing.template.md`, оновіть `Makefile` і додайте job `triage` у `.github/workflows/eval-gate.yml`.
+2. **Стартувати з форку цього кіта:** створіть чисту робочу гілку та приберіть авторські файли прогону перед Кроком 1, щоб ваші власні коміти `red_builds.jsonl` ішли раніше за `proposals/`:
+
+```bash
+rm -rf evals/healer/proposals evals/healer/red_builds
+rm -f evals/healer/red_builds.jsonl evals/healer/triage_result.json evals/healer/heal_result.json evals/healer/score.json evals/healer/heal_report.md docs/self-healing-policy.md
+```

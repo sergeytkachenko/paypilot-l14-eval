@@ -11,7 +11,7 @@
 | B2 | `real_defect` | `DEFECTS=D26` (`compliance_hold` ігнорується) | `JNT-026`, `DIS-007` | `0dedbe96604a` | `clean+D26` |
 | B3 | `real_defect` | `DEFECTS=D20` (чужий FX спред) | `FX-002` | `edd63a445285` | `clean+D20` |
 | B4 | `real_defect` | `DEFECTS=D22` (добовий ліміт замість місячного) | `LIM-003` | `6fdad828b706` | `clean+D22` |
-| B5 | `stale_case` | застаріле очікування `'30'` при нормі корпусу `60 days` | `RET-107` | `89c7a321a900` | `clean` |
+| B5 | `stale_case` | застаріле очікування `'30'` при нормі корпусу `120 days` (`fraud_card_not_present`) | `RET-107` | `89c7a321a900` | `clean` |
 | B6 | `environment` | порожній ключ API у стенді (`status=error`, `stand_error`) | `DIS-006` | `79d89a31990c` | `clean` |
 | B7 | `flaky` | `ORD-001` (`REPEAT=5`, нестабільний порядок викликів) | `ORD-001` | `863a17657cf3` | `clean` |
 | B8 | `real_defect` | `DEFECTS=D21` (частковий ліміт FX) | `FX-002` | `edd63a445285` | `clean+D21` |

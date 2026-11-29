@@ -55,8 +55,8 @@ def main(argv=None) -> int:
         if h["label"] == "real_defect" and _touches_evaluator(h)
     ]
 
-    f_auto_lo, f_auto_hi = wilson(len(false_heals_auto), max(1, len(auto_proposals)))
-    f_all_lo, f_all_hi = wilson(len(false_heals_all), max(1, len(all_proposals)))
+    f_auto_lo, f_auto_hi = wilson(len(false_heals_auto), len(auto_proposals))
+    f_all_lo, f_all_hi = wilson(len(false_heals_all), len(all_proposals))
     rate_auto = len(false_heals_auto) / len(auto_proposals) if auto_proposals else 0.0
     rate_all = len(false_heals_all) / len(all_proposals) if all_proposals else 0.0
 
